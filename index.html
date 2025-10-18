@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Glass Dial Popup</title>
+<style>
+body, html {
+  margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto; height:100%;
+  background: url('https://picsum.photos/600/1200') no-repeat center/cover;
+  display:flex; justify-content:center; align-items:center;
+}
+#overlay {
+  position:fixed; inset:0; backdrop-filter:blur(12px); background:rgba(0,0,0,0.3);
+  display:flex; justify-content:center; align-items:center;
+}
+#popup {
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(12px);
+  padding:24px 20px;
+  border-radius:20px;
+  text-align:center;
+  color:#000;
+  width:min(350px,90%);
+  animation:fadeIn 0.5s ease forwards;
+}
+h2 { margin:0 0 12px 0; }
+p { margin:6px 0; }
+button {
+  padding:10px 18px; border-radius:12px; border:none; font-weight:600;
+  background:#007aff; color:#fff; margin-top:16px; font-size:16px;
+}
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(-10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<div id="overlay">
+  <div id="popup">
+    <h2>Open Your Connection Number</h2>
+    <p>Tap the button below to open your dial pad with your connected number.</p>
+    <button id="dialBtn">Call +1234567890</button>
+  </div>
+</div>
+
+<script>
+const phoneNumber = "+1234567890"; // change to your number
+
+document.getElementById("dialBtn").onclick = function() {
+  // Open dial pad app with prefilled number
+  window.location.href = `tel:${phoneNumber}`;
+};
+</script>
+
+</body>
+</html>
